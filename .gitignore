@@ -1,0 +1,29 @@
+# Runtime configuration & logs (user-specific)
+config.json
+logs/
+*.log
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Packaging / build outputs
+build/
+dist/
+*.spec
+
+# Windows shortcuts & proprietary vendor binaries (never redistribute)
+*.lnk
+vendor/
+*.dll
+*.sys
+
+# IDE / OS metadata
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
