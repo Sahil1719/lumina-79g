@@ -1,6 +1,7 @@
-# Acer Aspire 7 A715-79G — RGB Controller
+# Lumina 79G
 
-[![CI](https://github.com/Sahil1719/acer-aspire-7-a715-79g-rgb/actions/workflows/ci.yml/badge.svg)](https://github.com/Sahil1719/acer-aspire-7-a715-79g-rgb/actions/workflows/ci.yml)
+[![CI](https://github.com/Sahil1719/lumina-79g/actions/workflows/ci.yml/badge.svg)](https://github.com/Sahil1719/lumina-79g/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Sahil1719/lumina-79g?label=release)](https://github.com/Sahil1719/lumina-79g/releases/latest)
 ![Platform](https://img.shields.io/badge/platform-Windows%2011%20x64-0078D6?logo=windows)
 ![Python](https://img.shields.io/badge/python-3.10%2B%20(64--bit)-3776AB?logo=python&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-2ECC71)
@@ -96,8 +97,8 @@ Tkinter GUI (polled @ 10 Hz only while visible)  /  Win32 System Tray (ctypes)
 ### Run
 
 ```powershell
-git clone https://github.com/Sahil1719/acer-aspire-7-a715-79g-rgb.git
-cd acer-aspire-7-a715-79g-rgb
+git clone https://github.com/Sahil1719/lumina-79g.git
+cd lumina-79g
 
 # Copy starter config (optional)
 Copy-Item config.example.json config.json

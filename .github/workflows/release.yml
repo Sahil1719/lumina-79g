@@ -78,7 +78,7 @@ jobs:
           - `SHA256SUMS.txt` — SHA-256 verification hashes
 
           ### Notes
-          - Follow [SETUP_GUIDE.md](https://github.com/Sahil1719/acer-aspire-7-a715-79g-rgb/blob/main/docs/SETUP_GUIDE.md) for `Fn + *` auto-idle calibration (`detect_fn_star.py --save` requires 64-bit Python) or for adapting to other driver builds / CLEVO laptops.
+          - Follow [SETUP_GUIDE.md](https://github.com/Sahil1719/lumina-79g/blob/main/docs/SETUP_GUIDE.md) for `Fn + *` auto-idle calibration (`detect_fn_star.py --save` requires 64-bit Python) or for adapting to other driver builds / CLEVO laptops.
           - Because the `.exe` is unsigned (built directly on GitHub Actions from public source), Windows SmartScreen may show a warning on first run. Verify against `SHA256SUMS.txt` or run from source via `python app.py`.
           '@
           $notes = $notes.Replace('__TAG__', $tag).Replace('__ZIP__', $zipName)

@@ -21,8 +21,8 @@ This guide walks you through setting up the RGB controller on:
    You should see `64 bit OK`. *(32-bit Python cannot load the 64-bit `InsydeDCHU.dll`.)*
 3. **Clone the repository:**
    ```powershell
-   git clone https://github.com/Sahil1719/acer-aspire-7-a715-79g-rgb.git
-   cd acer-aspire-7-a715-79g-rgb
+   git clone https://github.com/Sahil1719/lumina-79g.git
+   cd lumina-79g
    ```
 
 ---
