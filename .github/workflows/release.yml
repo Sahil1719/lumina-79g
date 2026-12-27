@@ -1,0 +1,88 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (x64)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller
+
+      - name: Run offline unit tests
+        run: python -m unittest tests.test_suite.TestStage1ColorMath tests.test_suite.TestStage2AnimationEngine tests.test_suite.TestStage3Scheduler -v
+
+      - name: Build standalone Windows executable
+        run: >
+          python -m PyInstaller --noconfirm --clean --onefile --windowed
+          --name "AcerA715-RGB" app.py
+
+      - name: Package portable ZIP and SHA-256 checksums
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $stage = "release_stage"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "dist\AcerA715-RGB.exe" "$stage\"
+          Copy-Item "config.example.json" "$stage\"
+          Copy-Item "README.md" "$stage\"
+          Copy-Item "SECURITY.md" "$stage\"
+          Copy-Item "LICENSE" "$stage\"
+          Copy-Item "docs\SETUP_GUIDE.md" "$stage\"
+          $zipName = "AcerA715-RGB-$tag-win64.zip"
+          Compress-Archive -Path "$stage\*" -DestinationPath $zipName -Force
+          $exeHash = (Get-FileHash "dist\AcerA715-RGB.exe" -Algorithm SHA256).Hash
+          $zipHash = (Get-FileHash $zipName -Algorithm SHA256).Hash
+          @(
+            "$exeHash  AcerA715-RGB.exe"
+            "$zipHash  $zipName"
+          ) | Set-Content -Path "SHA256SUMS.txt" -Encoding ascii
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $zipName = "AcerA715-RGB-$tag-win64.zip"
+          $notes = @'
+          ## Acer Aspire 7 A715-79G — RGB Controller __TAG__
+
+          Standalone Windows 11 (x64) build — **no Python installation required** to run the GUI and tray controller.
+
+          ### Highlights
+          - **5 smooth lighting modes** (`Smooth Rainbow`, `Rainbow Breathing`, `Single Colour Breathing`, `Static Colour`, `Colour Cycle`) with dual phase accumulators and Rec. 709 luminance balancing
+          - **Native Win32 system tray** — closing `×` hides to the taskbar hidden icons tray while lighting keeps running
+          - **Automatic 3-state power optimization** (`RUNNING` / `IDLE` / `STOPPED` + `HALTED` safety lock) — `~0.00%` CPU in `IDLE`
+          - **Hardware-safe DCHU bridge** — uses your laptop's own Microsoft WHQL-signed `InsydeDCHU.dll` (`SetDCHU_Data(0x67, ...)` only; **never** bundles vendor DLLs or writes raw EC registers)
+          - Default **`12 Hz`** update rate cuts kernel `AcpiBridge.sys` overhead by ~40% while staying smooth
+
+          ### Assets
+          - `AcerA715-RGB.exe` — standalone windowed executable (save `config.json` right next to it)
+          - `__ZIP__` — portable bundle with `config.example.json` and `SETUP_GUIDE.md`
+          - `SHA256SUMS.txt` — SHA-256 verification hashes
+
+          ### Notes
+          - Follow [SETUP_GUIDE.md](https://github.com/Sahil1719/acer-aspire-7-a715-79g-rgb/blob/main/docs/SETUP_GUIDE.md) for `Fn + *` auto-idle calibration (`detect_fn_star.py --save` requires 64-bit Python) or for adapting to other driver builds / CLEVO laptops.
+          - Because the `.exe` is unsigned (built directly on GitHub Actions from public source), Windows SmartScreen may show a warning on first run. Verify against `SHA256SUMS.txt` or run from source via `python app.py`.
+          '@
+          $notes = $notes.Replace('__TAG__', $tag).Replace('__ZIP__', $zipName)
+          $notes | Set-Content -Path "RELEASE_NOTES.md" -Encoding utf8
+          gh release create $tag "dist\AcerA715-RGB.exe" $zipName "SHA256SUMS.txt" `
+            --title "Acer Aspire 7 A715-79G RGB Controller $tag" `
+            --notes-file "RELEASE_NOTES.md"

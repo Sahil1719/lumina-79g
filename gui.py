@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import sys
 import tkinter as tk
 from tkinter import colorchooser, messagebox, ttk
 
@@ -23,7 +24,11 @@ from scheduler import (
 )
 from tray import SystemTray
 
-CONFIG_PATH = Path(__file__).resolve().parent / "config.json"
+CONFIG_PATH = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+) / "config.json"
 
 # Dark slate palette
 BG = "#12151C"

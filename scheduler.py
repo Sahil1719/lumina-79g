@@ -19,6 +19,7 @@ from datetime import datetime
 import logging
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
+import sys
 import threading
 import time
 
@@ -32,7 +33,11 @@ MAX_UPDATE_HZ = 25.0
 MAX_CONSECUTIVE_FAILURES = 3
 DEFAULT_IDLE_POLL_S = 0.5  # Twice per second (~0.01% CPU) when probing backlight state
 
-LOG_DIR = Path(__file__).resolve().parent / "logs"
+LOG_DIR = (
+    Path(sys.executable).resolve().parent
+    if getattr(sys, "frozen", False)
+    else Path(__file__).resolve().parent
+) / "logs"
 
 
 def configure_logger(log_dir: Path = LOG_DIR) -> tuple[logging.Logger, deque[str]]:
