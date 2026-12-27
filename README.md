@@ -84,6 +84,11 @@ Tkinter GUI (polled @ 10 Hz only while visible)  /  Win32 System Tray (ctypes)
 
 ## Quick Start
 
+> **New here or using a different laptop?** Follow the full step-by-step **[Setup Guide](docs/SETUP_GUIDE.md)** — it covers:
+> - **Path A:** Exact match (Acer Aspire 7 A715-79G)
+> - **Path B:** A715-79G with a newer driver / different `InsydeDCHU.dll` hash
+> - **Path C:** Other Acer / CLEVO Insyde DCHU laptops (compatibility checklist & safe bring-up)
+
 ### Requirements
 - Windows 11 (x64) on an Acer Aspire 7 A715-79G with Acer Control Center / `AcpiBridge.sys` installed
 - **64-bit Python 3.10+** (standard library only — `tkinter`, `ctypes`, `colorsys`)
@@ -149,6 +154,7 @@ Create a shortcut in `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\` 
 | `dry_run_probe.py` | Read-only hardware/interface/DLL compatibility inspector (never calls `DllMain` or hardware) |
 | `step4a_test.py` / `step4a_visual_test.py` | Minimal controlled R/G/B/W verification scripts used during hardware bring-up |
 | `tests/test_suite.py` | 17 offline unit, smoothness, scheduler, auto-idle, GUI, and tray tests |
+| `docs/SETUP_GUIDE.md` | Step-by-step setup guide for A715-79G and other compatible Acer/CLEVO laptops |
 
 ---
 
